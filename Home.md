@@ -1,4 +1,4 @@
-# Welcome to the wiremock-velocity-transformer - fork by Chester!
+# Wiremock-velocity-transformer - fork by Chester
 ## Query Parameters
 To support query parameter, you need to add expected query parameter names in parameters section of mapping file as following
 ```
