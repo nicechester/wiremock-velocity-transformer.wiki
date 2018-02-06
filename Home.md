@@ -56,7 +56,7 @@ If the path was `http://localhost:8080/resource`, `http://localhost:8080/resourc
     ]
 }
 ```
-If the path was `/resource`, `http://localhost:8080/resource?startDate=2018-01-01&endDate=2018-01-04` will return following
+For example, `http://localhost:8080/resource?startDate=2018-01-01&endDate=2018-01-04` will return following
 ```
 [
   "2018-01-01",
