@@ -32,6 +32,15 @@ So, following is example template
 }
 ```
 Query parameters can be repeated.  So, each of variable mapped to a query parameter are array type.
+If the path was `http://localhost:8080/resource`, `http://localhost:8080/resource?startDate=2018-01-01&endDate=2018-03-15&product-code=xxx&product-code=yyy` will return following
+```
+{
+  "productCode1": "xxx",
+  "productCode2": "yyy",
+  "startDate": "2018-01-01",
+  "endDate": "2018-03-15"
+}
+```
 
 ## DateRangeTool
 * Usage: `$dateRange.of(startDateString, endDateString)`
@@ -46,4 +55,13 @@ Query parameters can be repeated.  So, each of variable mapped to a query parame
 #end
     ]
 }
+```
+If the path was `/resource`, `http://localhost:8080/resource?startDate=2018-01-01&endDate=2018-01-04` will return following
+```
+[
+  "2018-01-01",
+  "2018-01-02",
+  "2018-01-03",
+  "2018-01-04"
+]
 ```
