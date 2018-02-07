@@ -48,10 +48,9 @@ If the path was `http://localhost:8080/resource`, `http://localhost:8080/resourc
 * Example
 ```
 {
-#set($myRange = $dateRange.of($query-startDate[0], $query-endDate[0]))
     "dateRanges" : [
-#foreach($cur in $myRange)
-    "$cur" #if($foreach.count != $myRange.size()),#end
+#foreach($cur in $dateRange.of($query-startDate[0], $query-endDate[0]))
+    "$cur" #if( $foreach.hasNext ),#end
 #end
     ]
 }
