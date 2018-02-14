@@ -41,6 +41,54 @@ If the path was `http://localhost:8080/resource`, `http://localhost:8080/resourc
   "endDate": "2018-03-15"
 }
 ```
+## Path Parameters
+Path parameter is referred by `$pathParameter` which is array.
+For example, consider following mapping.  Note the `urlPathPattern` was used
+```
+{
+    "request": {
+        "urlPathPattern": "/resource/.+",
+        "method": "GET"
+    },
+    "response": {
+        "status": 200,
+        "bodyFileName": "response-test-path.vm",
+        "headers": {
+            "Content-Type": "application/json"
+        }
+    }
+}
+```
+And the response template as following
+```
+{
+    "absoluteUri" : "$requestAbsoluteUrl",
+    "uri" : "$requestUrl",
+    "paths" : "$requestPath",
+#foreach($path in $requestPath)
+    "path${foreach.count}" : "$path"#if( $foreach.hasNext ),#end
+#end
+
+}
+```
+If you requested `http://localhost:8080/resource/product/111/name/doodle/feature/special/price/100` and you can see following response from wiremock
+```
+{
+  "absoluteUri":"http://localhost:8080/resource/product/111/name/doodle/feature/special/price/100",
+  "uri":"/resource/product/111/name/doodle/feature/special/price/100",
+  "paths":"[Ljava.lang.String;@2b36c138",
+  "path1":"",
+  "path2":"resource",
+  "path3":"product",
+  "path4":"111",
+  "path5":"name",
+  "path6":"doodle",
+  "path7":"feature",
+  "path8":"special",
+  "path9":"price",
+  "path10":"100"
+}
+```
 
 ## DateRangeTool
 * Usage: `$dateRange.of(startDateString, endDateString)`
