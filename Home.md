@@ -42,7 +42,7 @@ If the path was `http://localhost:8080/resource`, `http://localhost:8080/resourc
 }
 ```
 ## Path Parameters
-Path parameter is referred by `$pathParameter` which is array.
+Path parameter is referred by `$requestPath` which is array.
 For example, consider following mapping.  Note the `urlPathPattern` was used
 ```
 {
